@@ -1,0 +1,324 @@
+/* =========================================
+   LAEN PHOTOGRAPHY - estilos.css
+   ========================================= */
+
+/* 1. PALETA (4 colores) Y FUENTES (2) */
+:root {
+  --negro: #141210;
+  --dorado: #C6A15B;
+  --marfil: #EDE6DA;
+  --gris: #8A847A;
+  --titulos: 'Cormorant Garamond', Georgia, serif;
+  --texto: 'Jost', Arial, sans-serif;
+}
+
+/* 2. BOX MODEL GLOBAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. ESTILOS DE ETIQUETA */
+body {
+  background-color: var(--negro);
+  color: var(--marfil);
+  font-family: var(--texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+p {
+  margin-bottom: 1rem;
+  max-width: 65ch;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--dorado);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 4. ENCABEZADO CON MENU FIJO (POSITION STICKY) */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background-color: var(--negro);
+  border-bottom: 1px solid var(--gris);
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+/* selector descendiente: los enlaces dentro del menu */
+.menu a {
+  color: var(--marfil);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.activo {
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
+  text-decoration: none;
+}
+
+/* 5. SECCIONES Y BOTON */
+.seccion {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid var(--dorado);
+  color: var(--dorado);
+}
+
+.boton:hover {
+  background-color: var(--dorado);
+  color: var(--negro);
+  text-decoration: none;
+}
+
+/* 6. PIE DE PAGINA (selector de id) */
+#pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 5%;
+  border-top: 1px solid var(--gris);
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.redes {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+/* 7. CELULAR */
+@media (max-width: 600px) {
+  .encabezado,
+  .menu,
+  #pie {
+    justify-content: center;
+  }
+
+  h1 { font-size: 2.2rem; }
+}
+
+/* 8. INICIO: HERO */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-texto {
+  flex: 1 1 320px;
+}
+
+.hero-texto h1 {
+  font-size: 3.6rem;
+}
+
+.hero-texto p {
+  color: var(--gris);
+  font-size: 1.1rem;
+}
+
+.hero-foto {
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+/* 9. TARJETAS (Flexbox) */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.tarjeta {
+  flex: 1 1 260px;
+  border: 1px solid var(--gris);
+  padding: 1rem;
+}
+
+.tarjeta img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.tarjeta p {
+  color: var(--gris);
+}
+
+/* 10. SOBRE MI: CONTENIDO + BARRA LATERAL */
+.con-lateral {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.contenido {
+  flex: 3 1 480px;
+}
+
+.contenido ul {
+  margin: 0 0 1.5rem 1.2rem;
+}
+
+.lateral {
+  flex: 1 1 260px;
+  border-left: 2px solid var(--dorado);
+  padding: 1.5rem;
+}
+
+.lateral ul,
+.lateral ol {
+  margin: 0 0 1.5rem 1.2rem;
+}
+
+/* 11. TABLA DE PAQUETES */
+.tabla-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--gris);
+  text-align: left;
+}
+
+thead th {
+  color: var(--negro);
+  background-color: var(--dorado);
+}
+
+/* pseudoclase estructural: filas pares */
+tbody tr:nth-child(even) {
+  background-color: #1f1c19;
+}
+
+.nota {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* 12. CATALOGO / PORTAFOLIO (flex-wrap + flex: 1 1 250px) */
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.foto {
+  flex: 1 1 250px;
+  position: relative;
+}
+
+.foto img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.foto figcaption {
+  padding: 0.5rem 0;
+  color: var(--gris);
+}
+
+/* etiqueta "Nuevo": absolute dentro de .foto (relative) */
+.etiqueta {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--dorado);
+  color: var(--negro);
+  font-weight: 500;
+}
+
+/* 13. CONTACTO EN DOS COLUMNAS */
+.dos-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.columna {
+  flex: 1 1 320px;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 2rem;
+}
+
+address p {
+  margin-bottom: 0.5rem;
+}
+
+.columna ul {
+  margin: 0 0 2rem 1.2rem;
+}
+
+.columna img {
+  border: 1px solid var(--gris);
+  margin-bottom: 1rem;
+}
